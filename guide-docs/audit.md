@@ -111,3 +111,11 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Done:** Implemented call_gemini() with retry logic (inner function decorated with @retry), token extraction, and duration tracking. All tests pass: 6 unit tests passed, CLI returns real token counts (44 input, 37 output, 81 total), and all 7 check.py validations pass.
 
 **Decision:** Student approved to proceed directly to commit. Will complete Finish stage: update audit.md and guide-state.md, run key check, stage files, and commit.
+
+
+## Finish (Deploy), 2026-12-12T00:45:20Z
+**Student said:** (commit request already quoted above)
+
+**Done:** Updated audit.md and guide-state.md. Staged gemini_client.py and guide-docs/. Key check on staged files found no API keys. Committed with message "Module 1: the Gemini call" (commit 120b5c1). Working directory is clean.
+
+**Decision:** Module 1 complete. The Gemini call is implemented with retry logic, real token tracking, and proper error handling.
