@@ -36,10 +36,10 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.(module 1):FinnacleDesk is an AI-based application that helps employees understand company policies and submit claims. It has a frontend, backend, Gemini AI and tools, where each part performs a different task. This makes the project easy to manage and maintain.
-2.
+2.(module 2):The system uses RAG (retrieval-augmented generation) to verify answers against the company handbook. The `found_rule_ids()` function filters citations to show only rule IDs that the search actually found, blocking made-up IDs like FIN-099. When I tested asking about FIN-099, the system correctly returned no citations and marked confidence as "unsure".
 3.
 4.(module 1):If the Gemini API fails, our system tries the request up to three times. It waits longer after every failure using exponential backoff. If all attempts fail, it shows an error message instead of crashing
 5.(module 1):Only the required information is sent to the Gemini model. We use sample employee data during development to protect personal information. Our API keys are stored in the .env file.
-6.
+6.(module 2):The handbook search uses vector embeddings with cosine similarity to find meaning, not just matching words. The `search()` function returns the top 5 closest passages (top-k algorithm), and `found_rule_ids()` uses a set to check rule IDs in constant time regardless of how many rules exist. My implementation achieved a 71% retrieval score for the meal limit question, correctly matching FIN-001.
 7.(module 1):The cost of an answer depends on the input and output tokens used by Gemini. We measure the token usage and response time to understand the performance of our application. The actual cost and time depend on the API usage.
-8.(module 1):I developed FinnacleDesk module by module with the help of Kiro AI as a coding assistant. I used it for coding, debugging and documentation, and GitHub to save and track my project changes. I also tested the application after making changes.
+8.(module 1):I developed FinnacleDesk module by module with the help of Kiro AI as a coding assistant. I used it for coding, debugging and documentation, and GitHub to save and track my project changes. I also tested the application after making changes..
