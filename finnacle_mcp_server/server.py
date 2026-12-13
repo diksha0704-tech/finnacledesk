@@ -1,4 +1,4 @@
-"""FinnacleDesk's MCP server, built with FastMCP.
+﻿"""FinnacleDesk's MCP server, built with FastMCP.
 
 Each @mcp.tool() function becomes a tool the AI model can ask for. The model sees
 the tool's name, its description (the docstring) and its inputs (the parameters),
@@ -52,3 +52,59 @@ def search_handbook(
 
 
 # Module 3a: add the get_my_expense_claims tool below this line.
+
+
+class GetMyExpenseClaimsInput(BaseModel):
+    """The checked input of get_my_expense_claims. This model has no fields:
+    the tool accepts no arguments, so the AI model cannot specify an employee ID."""
+    pass
+
+
+@mcp.tool()
+def get_my_expense_claims(ctx: Context) -> str:
+    """Get the expense claims of the employee who is asking.
+
+    Input: none. This tool takes no arguments. The employee's identity comes from
+    the system, not from the AI model.
+
+    Returns: a JSON list of the asker's expense claims, newest first (by expense_date).
+    Each claim has these fields:
+    - claim_id: string, e.g. "EXP-0033"
+    - employee_id: string, e.g. "E017"
+    - expense_date: string in YYYY-MM-DD format, e.g. "2026-12-07"
+    - vendor: string, e.g. "The Bay Leaf"
+    - category: string, e.g. "client_entertainment"
+    - amount: number in rupees, e.g. 4200
+    - status: string, e.g. "pending" or "approved"
+    - decided_by: string, e.g. "AUTO-001", or empty string if pending
+    - submitted_on: string in YYYY-MM-DD format, e.g. "2026-12-08"
+
+    If the employee has no claims, returns an empty list [].
+    """
+    import csv
+    from pathlib import Path
+
+    asker_id = asker_id_from(ctx)
+    if asker_id is None:
+        raise ValueError("No asker_id in request metadata")
+
+    logger.info("get_my_expense_claims called by %s", asker_id)
+
+    # Read the expense claims CSV
+    csv_path = Path(__file__).parent.parent / "data" / "expense_claims.csv"
+    claims = []
+
+    with open(csv_path, "r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            if row["employee_id"] == asker_id:
+                # Convert amount from string to number
+                claim = dict(row)
+                claim["amount"] = int(row["amount"])
+                claims.append(claim)
+
+    # Sort by expense_date descending (newest first)
+    # YYYY-MM-DD format sorts correctly as strings
+    claims.sort(key=lambda c: c["expense_date"], reverse=True)
+
+    return json.dumps(claims, ensure_ascii=False)
