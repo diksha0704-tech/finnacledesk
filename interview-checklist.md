@@ -45,6 +45,8 @@ For each question, write two or three sentences in your own words, with one real
 
 3.(module 3b):The agent cannot access other employees' claims or make approval decisions. The claims tool accepts no employee ID as input, and the guard refuses requests about other employees before any AI call. The agent also has a 4-call limit, while claim approval is decided by the manager, not the AI.
 
+3.(module 4):The `decide_claim()` function in `claim_rules.py` makes the final decision using deterministic rules, not AI. Duplicate claims are refused (FIN-008), late claims over 30 days are refused (FIN-003), over-limit claims go to manager review, and claims passing all checks are approved automatically (AUTO-001). The code decides on facts and cannot be manipulated by text on a receipt.
+
 4.(module 1):If the Gemini API fails, our system tries the request up to three times. It waits longer after every failure using exponential backoff. If all attempts fail, it shows an error message instead of crashing
 
 4.(module 3a):The agent cannot access another employee's claims, make final claim decisions, or approve claims by itself. These restrictions are enforced through the tools and backend code, which check the employee's identity, refuse unauthorised requests before AI calls, and limit the agent to 4 calls. The code makes the claim decision, while the manager gives final approval.
@@ -57,7 +59,11 @@ For each question, write two or three sentences in your own words, with one real
 
 6.(module 3b):Our system uses different data structures and algorithms for different tasks. For example, vector search finds relevant handbook information, sets help check duplicate claims, and regex detects employee IDs for privacy. We use LangGraph StateGraph to control the agent's steps and a state machine to track claim status. These make the system faster, safer and easier to manage.
 
+6.(module 4):The duplicate check in `decide_claim()` uses a set of normalized (vendor, expense_date) tuples built once from the employee's earlier claims. This makes each duplicate lookup constant-time, regardless of how many claims exist. Rule data comes from a dictionary read from the rule card CSV file, and each check is recorded as a dictionary in a list with rule_id, name, what was checked, and whether it passed.
+
 7.(module 1):The cost of an answer depends on the input and output tokens used by Gemini. We measure the token usage and response time to understand the performance of our application. The actual cost and time depend on the API usage.
+
+7.(module 4):Reading a receipt (RC-01) used 1,564 tokens with Gemini. The filing decision and duplicate detection used 0 AI tokens because `decide_claim()` runs in pure Python code with no AI calls. This makes claim decisions fast (under 0.02 seconds), deterministic, and free from per-claim AI costs. The four_ways lab showed that code-based decisions cannot be manipulated by text on receipts.
 
 8.(module 1):I developed FinnacleDesk module by module with the help of Kiro AI as a coding assistant. I used it for coding, debugging and documentation, and GitHub to save and track my project changes. I also tested the application after making changes..
 
