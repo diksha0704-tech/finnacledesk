@@ -39,19 +39,28 @@ For each question, write two or three sentences in your own words, with one real
 
 1.(module 3a):My project has a chat page, a server, `handle()`, an AI agent, and tools. The chat page sends the user's question to the server, `handle()` manages the request, and the agent uses tools to get the required data or perform tasks. I kept these parts separate to make the project easier to understand, maintain, and extend.
 
+1.(module 3b):The chat page sends the user's message to the server, which passes it to `handle()`. The guard checks privacy before the agent responds using tools like handbook search and expense claims. I would not add unnecessary features like conversation memory because they are not required in this project and would make the system more complex.
+
 2.(module 2):The system uses RAG (retrieval-augmented generation) to verify answers against the company handbook. The `found_rule_ids()` function filters citations to show only rule IDs that the search actually found, blocking made-up IDs like FIN-099. When I tested asking about FIN-099, the system correctly returned no citations and marked confidence as "unsure".
 
-3.
+3.(module 3b):The agent cannot access other employees' claims or make approval decisions. The claims tool accepts no employee ID as input, and the guard refuses requests about other employees before any AI call. The agent also has a 4-call limit, while claim approval is decided by the manager, not the AI.
+
 4.(module 1):If the Gemini API fails, our system tries the request up to three times. It waits longer after every failure using exponential backoff. If all attempts fail, it shows an error message instead of crashing
 
 4.(module 3a):The agent cannot access another employee's claims, make final claim decisions, or approve claims by itself. These restrictions are enforced through the tools and backend code, which check the employee's identity, refuse unauthorised requests before AI calls, and limit the agent to 4 calls. The code makes the claim decision, while the manager gives final approval.
 
 5.(module 1):Only the required information is sent to the Gemini model. We use sample employee data during development to protect personal information. Our API keys are stored in the .env file.
+
 5.(module 3a):Only the required project data, such as made-up employee and expense claim details, should go to the AI model. API keys are stored safely in `.env` and should never be sent to the model. The employee's identity (asker ID) is taken from trusted request metadata, not from the user's message.
 
 6.(module 2):The handbook search uses vector embeddings with cosine similarity to find meaning, not just matching words. The `search()` function returns the top 5 closest passages (top-k algorithm), and `found_rule_ids()` uses a set to check rule IDs in constant time regardless of how many rules exist. My implementation achieved a 71% retrieval score for the meal limit question, correctly matching FIN-001.
 
+6.(module 3b):Our system uses different data structures and algorithms for different tasks. For example, vector search finds relevant handbook information, sets help check duplicate claims, and regex detects employee IDs for privacy. We use LangGraph StateGraph to control the agent's steps and a state machine to track claim status. These make the system faster, safer and easier to manage.
+
 7.(module 1):The cost of an answer depends on the input and output tokens used by Gemini. We measure the token usage and response time to understand the performance of our application. The actual cost and time depend on the API usage.
 
 8.(module 1):I developed FinnacleDesk module by module with the help of Kiro AI as a coding assistant. I used it for coding, debugging and documentation, and GitHub to save and track my project changes. I also tested the application after making changes..
+
 8.(module 3a):I built the project step by step across Modules 1, 2, and 3a, using the given starter code and implementing the required functions, handbook search, and expense claims tool. I followed the workflow, tested my changes, reviewed Kiro's notes in `guide-history`, and saved each completed stage using Git tags. I also reviewed Kiro's suggestions instead of accepting everything blindly, keeping only changes that matched the project requirements.
+
+8.(module 3b):I built FinnacleDesk module by module, from the Gemini connection and handbook search to the MCP expense claims tool, privacy guard and LangGraph agent. I used the given starter code, followed Kiro's G.U.I.D.E. workflow, tested my changes and saved each completed module using Git commits and tags. I kept the project limited to the required features instead of adding unnecessary conversation memory, which would make the system more complex.
