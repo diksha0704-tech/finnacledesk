@@ -36,10 +36,22 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.(module 1):FinnacleDesk is an AI-based application that helps employees understand company policies and submit claims. It has a frontend, backend, Gemini AI and tools, where each part performs a different task. This makes the project easy to manage and maintain.
+
+1.(module 3a):My project has a chat page, a server, `handle()`, an AI agent, and tools. The chat page sends the user's question to the server, `handle()` manages the request, and the agent uses tools to get the required data or perform tasks. I kept these parts separate to make the project easier to understand, maintain, and extend.
+
 2.(module 2):The system uses RAG (retrieval-augmented generation) to verify answers against the company handbook. The `found_rule_ids()` function filters citations to show only rule IDs that the search actually found, blocking made-up IDs like FIN-099. When I tested asking about FIN-099, the system correctly returned no citations and marked confidence as "unsure".
+
 3.
 4.(module 1):If the Gemini API fails, our system tries the request up to three times. It waits longer after every failure using exponential backoff. If all attempts fail, it shows an error message instead of crashing
+
+4.(module 3a):The agent cannot access another employee's claims, make final claim decisions, or approve claims by itself. These restrictions are enforced through the tools and backend code, which check the employee's identity, refuse unauthorised requests before AI calls, and limit the agent to 4 calls. The code makes the claim decision, while the manager gives final approval.
+
 5.(module 1):Only the required information is sent to the Gemini model. We use sample employee data during development to protect personal information. Our API keys are stored in the .env file.
+5.(module 3a):Only the required project data, such as made-up employee and expense claim details, should go to the AI model. API keys are stored safely in `.env` and should never be sent to the model. The employee's identity (asker ID) is taken from trusted request metadata, not from the user's message.
+
 6.(module 2):The handbook search uses vector embeddings with cosine similarity to find meaning, not just matching words. The `search()` function returns the top 5 closest passages (top-k algorithm), and `found_rule_ids()` uses a set to check rule IDs in constant time regardless of how many rules exist. My implementation achieved a 71% retrieval score for the meal limit question, correctly matching FIN-001.
+
 7.(module 1):The cost of an answer depends on the input and output tokens used by Gemini. We measure the token usage and response time to understand the performance of our application. The actual cost and time depend on the API usage.
+
 8.(module 1):I developed FinnacleDesk module by module with the help of Kiro AI as a coding assistant. I used it for coding, debugging and documentation, and GitHub to save and track my project changes. I also tested the application after making changes..
+8.(module 3a):I built the project step by step across Modules 1, 2, and 3a, using the given starter code and implementing the required functions, handbook search, and expense claims tool. I followed the workflow, tested my changes, reviewed Kiro's notes in `guide-history`, and saved each completed stage using Git tags. I also reviewed Kiro's suggestions instead of accepting everything blindly, keeping only changes that matched the project requirements.
