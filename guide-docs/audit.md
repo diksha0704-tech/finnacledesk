@@ -27,5 +27,10 @@
 
 ## Finish, 2026-12-13T22:41:58Z
 **Student said:** "approve"
-**Done:** Preparing finish tasks.
-**Decision:** Writing audit entry and updating guide-state before commit.
+**Done:** Staged evals/scenarios.yaml and guide-docs/. Ran key check: no keys found. Staged files list: evals/scenarios.yaml and 7 guide-docs files. No recordings modified.
+**Decision:** Ready for commit.
+
+## Commit, 2026-12-13T22:44:10Z
+**Student said:** "Module 6: evals in CI"
+**Done:** Committed with message "Module 6: evals in CI". Commit 481cf2b created 8 files, 343 insertions. Working tree clean.
+**Decision:** Module 6 complete.
