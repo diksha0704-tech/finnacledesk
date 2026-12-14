@@ -90,3 +90,8 @@ Follow the classroom G.U.I.D.E. workflow in .kiro/steering/. Before you write th
 **Student said:** (starting Finish stage)
 **Done:** Module 5 complete. Implemented four functions in links.py: sign() for HMAC-SHA256 signatures, make_token() to create signed tokens, check_token() to validate tokens with timing-safe comparison, and record_decision() with guarded UPDATE for first-click-wins. All guardrails enforced: hmac.compare_digest for signatures, single UPDATE WHERE status='manager_review' for race-free decisions, no commit in record_decision, no key exposure. All tests pass (9 module tests, 59 total tests, 9/9 check.py). Integration verified with EXP-0039: Approve link records decision once, refuses second attempt.
 **Decision:** Ready to stage files and run key check before commit
+
+## Commit, 2026-12-13T20:52:00Z
+**Student said:** "Module 5: the manager decides"
+**Done:** Committed with message "Module 5: the manager decides". Working tree clean.
+**Decision:** Module 5 complete

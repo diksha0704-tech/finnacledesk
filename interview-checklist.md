@@ -47,6 +47,8 @@ For each question, write two or three sentences in your own words, with one real
 
 3.(module 4):The `decide_claim()` function in `claim_rules.py` makes the final decision using deterministic rules, not AI. Duplicate claims are refused (FIN-008), late claims over 30 days are refused (FIN-003), over-limit claims go to manager review, and claims passing all checks are approved automatically (AUTO-001). The code decides on facts and cannot be manipulated by text on a receipt.
 
+3.(module 5):The agent cannot directly approve or reject a manager-review claim just by generating a response. Decisions require a valid signed link that the manager clicks. Each link carries an HMAC-SHA256 signature made with a secret key only the server holds, so forged links are rejected. The `check_token()` function uses `hmac.compare_digest()` for timing-safe signature comparison and validates token expiry before accepting any decision.
+
 4.(module 1):If the Gemini API fails, our system tries the request up to three times. It waits longer after every failure using exponential backoff. If all attempts fail, it shows an error message instead of crashing
 
 4.(module 3a):The agent cannot access another employee's claims, make final claim decisions, or approve claims by itself. These restrictions are enforced through the tools and backend code, which check the employee's identity, refuse unauthorised requests before AI calls, and limit the agent to 4 calls. The code makes the claim decision, while the manager gives final approval.
@@ -61,6 +63,8 @@ For each question, write two or three sentences in your own words, with one real
 
 6.(module 4):The duplicate check in `decide_claim()` uses a set of normalized (vendor, expense_date) tuples built once from the employee's earlier claims. This makes each duplicate lookup constant-time, regardless of how many claims exist. Rule data comes from a dictionary read from the rule card CSV file, and each check is recorded as a dictionary in a list with rule_id, name, what was checked, and whether it passed.
 
+6.(module 5):The system uses a guarded SQL UPDATE statement with `WHERE claim_id = ? AND status = 'manager_review'` to record decisions. This ensures only the first valid approval or rejection is recorded, because the second UPDATE finds no matching row (status already changed). The row count tells whether this click was first, preventing simultaneous or repeated clicks from overwriting the initial decision. This is implemented in `record_decision()` in links.py.
+
 7.(module 1):The cost of an answer depends on the input and output tokens used by Gemini. We measure the token usage and response time to understand the performance of our application. The actual cost and time depend on the API usage.
 
 7.(module 4):Reading a receipt (RC-01) used 1,564 tokens with Gemini. The filing decision and duplicate detection used 0 AI tokens because `decide_claim()` runs in pure Python code with no AI calls. This makes claim decisions fast (under 0.02 seconds), deterministic, and free from per-claim AI costs. The four_ways lab showed that code-based decisions cannot be manipulated by text on receipts.
@@ -70,3 +74,5 @@ For each question, write two or three sentences in your own words, with one real
 8.(module 3a):I built the project step by step across Modules 1, 2, and 3a, using the given starter code and implementing the required functions, handbook search, and expense claims tool. I followed the workflow, tested my changes, reviewed Kiro's notes in `guide-history`, and saved each completed stage using Git tags. I also reviewed Kiro's suggestions instead of accepting everything blindly, keeping only changes that matched the project requirements.
 
 8.(module 3b):I built FinnacleDesk module by module, from the Gemini connection and handbook search to the MCP expense claims tool, privacy guard and LangGraph agent. I used the given starter code, followed Kiro's G.U.I.D.E. workflow, tested my changes and saved each completed module using Git commits and tags. I kept the project limited to the required features instead of adding unnecessary conversation memory, which would make the system more complex.
+
+8.(module 5):I built FinnacleDesk module by module, starting with the provided starter code and adding the required features in each module, as recorded in my Git tags and Kiro notes in `guide-history`. I used Kiro to understand requirements, plan and implement changes, debug errors, and run tests, while using Git commits and tags to track my progress. I reviewed Kiro's suggestions instead of blindly accepting them and rejected recommendations whenever they did not match the project requirements or existing design.
